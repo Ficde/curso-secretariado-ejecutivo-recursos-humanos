@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Recursos humanos</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos básicos de Recursos Humanos, función del área y capital humano.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">RR.HH. como área estratégica, clima laboral y gestión de personas.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos sobre conflictos, clima laboral y comunicación interna.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Acciones de RR.HH.: selección, capacitación y evaluación del desempeño.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Concepto',
+            title: 'Qué es Recursos Humanos',
+            instruction: 'Con tus palabras: ¿qué se entiende por Recursos Humanos dentro de una organización?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('recursos humanos')) c++;
+                if (v.includes('personas') || v.includes('personal')) c++;
+                if (v.includes('organizacion') || v.includes('empresa') || v.includes('institucion')) c++;
+                if (v.includes('gestion') || v.includes('administrar') || v.includes('gestiona')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en el vínculo entre las personas y la empresa.',
+            explanation: 'Recursos Humanos es el área encargada de gestionar a las personas dentro de la organización, alineando su desempeño con los objetivos institucionales.'
+        },
+        {
+            type: 'text',
+            badge: 'Importancia',
+            title: 'Importancia de Recursos Humanos',
+            instruction: 'Explicá por qué el área de Recursos Humanos es clave para el funcionamiento de la organización.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('recursos humanos') &&
+                    (v.includes('clave') || v.includes('importante') || v.includes('fundamental')) &&
+                    (v.includes('desempeno') || v.includes('resultados') || v.includes('productividad')) &&
+                    (v.includes('personas') || v.includes('personal'))
+                );
+            },
+            tutor: 'Relacioná personas, organización y resultados.',
+            explanation: 'El área es clave porque organiza, acompaña y optimiza el desempeño del personal, impactando directamente en los resultados de la organización.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Funciones',
+            title: 'Funciones del área de RR.HH.',
+            instruction: 'Identificá las funciones que corresponden al área de Recursos Humanos.',
+            items: [
+                { text: 'Selección de personal', correct: true },
+                { text: 'Gestión de personas', correct: true },
+                { text: 'Producción de bienes', correct: false },
+                { text: 'Capacitación', correct: true },
+                { text: 'Venta directa de productos', correct: false }
+            ],
+            tutor: 'Pensá en tareas vinculadas al personal, no a la producción directa.',
+            explanation: 'Recursos Humanos cumple funciones relacionadas con la incorporación, desarrollo y acompañamiento del personal.'
+        },
+        {
+            type: 'text',
+            badge: 'Gestión',
+            title: 'Gestión del personal',
+            instruction: 'Explicá en qué consiste la gestión del personal dentro de una organización.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('gestion del personal') || v.includes('gestion de personas') || v.includes('administracion de personas')) &&
+                    (v.includes('administrar') || v.includes('organizar') || v.includes('acompanar')) &&
+                    (v.includes('estructura') || v.includes('organizacion') || v.includes('empresa'))
+                );
+            },
+            tutor: 'Pensá en orden, coordinación y acompañamiento de las personas.',
+            explanation: 'La gestión del personal consiste en administrar, organizar y acompañar a las personas dentro de la estructura organizacional.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Área RR.HH.',
+            title: 'Conceptos básicos del área',
+            instruction:
+                'Completá las frases sobre Recursos Humanos.<br><br>' +
+                '1. El área de Recursos Humanos gestiona a las ______ dentro de la organización.<br>' +
+                '2. Una correcta gestión del personal mejora el ______ laboral.<br>' +
+                '3. El capital humano aporta ______ a la organización.',
+            blanks: ['personas', 'clima', 'valor'],
+            tutor: 'Pensá en personas, ambiente de trabajo y aporte al funcionamiento.',
+            explanation: 'La gestión adecuada de las personas favorece un mejor clima laboral y desempeño general, porque el capital humano aporta valor a la organización.'
+        },
+        {
+            type: 'text',
+            badge: 'Capital humano',
+            title: 'Valor de las personas',
+            instruction: 'Explicá por qué las personas son consideradas un recurso clave en la organización.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('capital humano') || v.includes('personas')) &&
+                    (v.includes('recurso clave') || v.includes('importante') || v.includes('estrategico')) &&
+                    (v.includes('conocimientos') || v.includes('habilidades') || v.includes('actitudes') || v.includes('competencias'))
+                );
+            },
+            tutor: 'Pensá en los conocimientos y habilidades que aportan las personas.',
+            explanation: 'Las personas son un recurso clave porque aportan conocimientos, habilidades y actitudes necesarias para el funcionamiento organizacional.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Relación laboral',
+            title: 'Aspectos básicos de la relación laboral',
+            instruction: 'Seleccioná los aspectos vinculados a una relación laboral responsable.',
+            items: [
+                { text: 'Compromiso', correct: true },
+                { text: 'Responsabilidad', correct: true },
+                { text: 'Desinterés', correct: false },
+                { text: 'Cumplimiento de tareas', correct: true },
+                { text: 'Falta de respeto', correct: false }
+            ],
+            tutor: 'Pensá en el vínculo trabajador–organización.',
+            explanation: 'La relación laboral se basa en el compromiso, la responsabilidad y el cumplimiento de tareas asignadas.'
+        },
+        {
+            type: 'text',
+            badge: 'Estructura',
+            title: 'Personas y estructura organizacional',
+            instruction: 'Explicá cómo se vinculan las personas con la estructura organizacional.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('personas') || v.includes('personal')) &&
+                    (v.includes('estructura organizacional') || v.includes('estructura') || v.includes('organigrama')) &&
+                    (v.includes('roles') || v.includes('puestos') || v.includes('funciones'))
+                );
+            },
+            tutor: 'Pensá en puestos, funciones y responsabilidades.',
+            explanation: 'Las personas ocupan roles definidos dentro de la estructura organizacional, cumpliendo funciones específicas según el puesto asignado.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Conceptos',
+            title: 'Afirmaciones sobre Recursos Humanos',
+            instruction: 'Marcá en verde las afirmaciones correctas sobre Recursos Humanos.',
+            items: [
+                { text: 'Recursos Humanos solo se ocupa de tareas administrativas', color: 'red' },
+                { text: 'Gestiona a las personas dentro de la organización', color: 'green' },
+                { text: 'No influye en el desempeño organizacional', color: 'red' }
+            ],
+            tutor: 'Pensá en la amplitud del rol de Recursos Humanos.',
+            explanation: 'Recursos Humanos cumple un rol amplio que impacta directamente en el desempeño institucional.'
+        },
+        {
+            type: 'text',
+            badge: 'Síntesis',
+            title: 'RR.HH. en la organización',
+            instruction: 'Explicá brevemente el aporte del área de Recursos Humanos a la organización.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('recursos humanos') &&
+                    (v.includes('gestiona') || v.includes('administra') || v.includes('acompania')) &&
+                    (v.includes('personas') || v.includes('personal')) &&
+                    (v.includes('desempeno') || v.includes('objetivos') || v.includes('orden'))
+                );
+            },
+            tutor: 'Pensá en el aporte global del área.',
+            explanation: 'El área de Recursos Humanos gestiona a las personas para favorecer el desempeño, el orden y el logro de los objetivos organizacionales.'
+        }
+    ],
+
+    // ===================== ANÁLISIS =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Rol estratégico',
+            title: 'De lo operativo a lo estratégico',
+            instruction: 'Analizá cómo el área de Recursos Humanos pasó de un rol operativo a uno estratégico.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('recursos humanos') &&
+                    (v.includes('antes') || v.includes('antes se') || v.includes('hist') || v.includes('evolucion')) &&
+                    (v.includes('tareas administrativas') || v.includes('rol operativo')) &&
+                    (v.includes('estrategico') || v.includes('toma de decisiones') || v.includes('impacto organizacional'))
+                );
+            },
+            tutor: 'Pensá en la participación de RR.HH. en decisiones que afectan a toda la organización.',
+            explanation: 'Recursos Humanos dejó de limitarse a tareas administrativas para participar activamente en decisiones que impactan en el desempeño y la sostenibilidad organizacional.'
+        },
+        {
+            type: 'text',
+            badge: 'Resultados',
+            title: 'Gestión de personas y resultados',
+            instruction: 'Analizá por qué la gestión de personas influye en los resultados de la organización.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('gestion de personas') || v.includes('gestion del personal')) &&
+                    (v.includes('resultados') || v.includes('desempeno') || v.includes('productividad')) &&
+                    (v.includes('motivacion') || v.includes('compromiso') || v.includes('rendimiento'))
+                );
+            },
+            tutor: 'Relacioná personas motivadas con productividad.',
+            explanation: 'Una gestión adecuada de las personas mejora la motivación, el compromiso y el desempeño, impactando positivamente en los resultados organizacionales.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Aportes',
+            title: 'Aportes estratégicos de RR.HH.',
+            instruction: 'Seleccioná los aportes estratégicos del área de Recursos Humanos.',
+            items: [
+                { text: 'Desarrollo del personal', correct: true },
+                { text: 'Mejora del clima laboral', correct: true },
+                { text: 'Producción directa de bienes', correct: false },
+                { text: 'Planificación del talento', correct: true },
+                { text: 'Desinterés por las personas', correct: false }
+            ],
+            tutor: 'Pensá en acciones a largo plazo sobre las personas.',
+            explanation: 'Estos aportes permiten alinear el talento humano con los objetivos de la organización.'
+        },
+        {
+            type: 'text',
+            badge: 'Clima',
+            title: 'Consecuencias de una mala gestión',
+            instruction: 'Analizá qué consecuencias puede generar una mala gestión de Recursos Humanos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('mala gestion') || v.includes('gestion inadecuada')) &&
+                    (v.includes('clima laboral') || v.includes('ambiente de trabajo')) &&
+                    (v.includes('conflictos') || v.includes('desmotivacion') || v.includes('deterioro') || v.includes('afecta el desempeno'))
+                );
+            },
+            tutor: 'Pensá en el ambiente de trabajo cuando no se gestionan bien las personas.',
+            explanation: 'Una mala gestión puede generar conflictos, desmotivación y un deterioro del clima laboral, afectando el desempeño general.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Gestión estratégica',
+            title: 'Gestión de personas y clima',
+            instruction:
+                'Completá las frases sobre gestión estratégica de personas.<br><br>' +
+                '1. Una gestión inadecuada del personal afecta el ______ laboral.<br>' +
+                '2. El desarrollo de las personas mejora el ______ organizacional.<br>' +
+                '3. El capital humano tiene un valor ______ para la organización.',
+            blanks: ['clima', 'desempeño', 'estratégico'],
+            tutor: 'Pensá en ambiente, resultados y valor del capital humano.',
+            explanation: 'El clima laboral y el desempeño están directamente vinculados a la gestión de personas, y el capital humano es un recurso estratégico.'
+        },
+        {
+            type: 'text',
+            badge: 'Capital humano',
+            title: 'Capital humano como recurso estratégico',
+            instruction: 'Analizá por qué el capital humano es considerado un recurso estratégico.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('capital humano') &&
+                    (v.includes('estrategico') || v.includes('clave') || v.includes('fundamental')) &&
+                    (v.includes('conocimientos') || v.includes('competencias') || v.includes('habilidades'))
+                );
+            },
+            tutor: 'Pensá en cómo las competencias de las personas sostienen la organización.',
+            explanation: 'El capital humano es estratégico porque concentra conocimientos y competencias que permiten sostener y mejorar el funcionamiento organizacional.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Gestión responsable',
+            title: 'Prácticas de gestión responsable',
+            instruction: 'Identificá prácticas acordes a una gestión responsable de Recursos Humanos.',
+            items: [
+                { text: 'Capacitación continua', correct: true },
+                { text: 'Desinterés por el personal', correct: false },
+                { text: 'Comunicación interna', correct: true },
+                { text: 'Evaluación del desempeño', correct: true },
+                { text: 'Ignorar necesidades del personal', correct: false }
+            ],
+            tutor: 'Pensá en acompañamiento y mejora continua.',
+            explanation: 'Estas prácticas fortalecen el desarrollo del personal y de la organización.'
+        },
+        {
+            type: 'text',
+            badge: 'Estructura',
+            title: 'Personas y estructura organizacional',
+            instruction: 'Analizá la relación entre la estructura organizacional y la gestión de personas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('estructura organizacional') || v.includes('estructura')) &&
+                    (v.includes('roles') || v.includes('puestos') || v.includes('responsabilidades')) &&
+                    (v.includes('gestion de personas') || v.includes('recursos humanos') || v.includes('personal'))
+                );
+            },
+            tutor: 'Pensá en cómo los roles definidos ordenan la gestión de personas.',
+            explanation: 'La estructura define roles y responsabilidades que orientan la gestión de personas dentro de la organización.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Crítico',
+            title: 'Afirmaciones críticas sobre RR.HH.',
+            instruction: 'Marcá en verde las afirmaciones correctas sobre Recursos Humanos.',
+            items: [
+                { text: 'La gestión de personas no influye en el clima laboral', color: 'red' },
+                { text: 'Recursos Humanos participa en el desarrollo del personal', color: 'green' },
+                { text: 'El capital humano no tiene valor estratégico', color: 'red' }
+            ],
+            tutor: 'Pensá en la relación entre personas, clima y estrategia.',
+            explanation: 'La gestión de personas impacta directamente en el clima y el desempeño organizacional.'
+        },
+        {
+            type: 'text',
+            badge: 'Síntesis',
+            title: 'RR.HH. como área estratégica',
+            instruction: 'Analizá brevemente el rol estratégico de Recursos Humanos en la organización.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('recursos humanos') &&
+                    (v.includes('estrategico') || v.includes('estrategia')) &&
+                    (v.includes('personas') || v.includes('capital humano')) &&
+                    (v.includes('desempeno') || v.includes('resultados') || v.includes('sostenibilidad'))
+                );
+            },
+            tutor: 'Pensá en el aporte de RR.HH. al largo plazo de la organización.',
+            explanation: 'Recursos Humanos cumple un rol estratégico al desarrollar y gestionar a las personas para sostener el desempeño organizacional.'
+        }
+    ],
+
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Conflicto',
+            title: 'Conflicto en el equipo de trabajo',
+            instruction: 'Leé una situación de conflicto en un equipo de trabajo y describí cuál es el problema principal.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('conflicto') || v.includes('tension')) &&
+                    (v.includes('equipo') || v.includes('grupo de trabajo')) &&
+                    (v.includes('clima laboral') || v.includes('ambiente') || v.includes('desempeno') || v.includes('rendimiento'))
+                );
+            },
+            tutor: 'Pensá en las relaciones laborales y el ambiente de trabajo.',
+            explanation: 'En el equipo se evidencian tensiones que afectan el clima laboral y el desempeño, requiriendo intervención desde Recursos Humanos.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Conflictos',
+            title: 'Conductas ante el conflicto',
+            instruction: 'Marcá en verde las conductas correctas frente a un conflicto laboral.',
+            items: [
+                { text: 'Ignorar el conflicto para evitar problemas', color: 'red' },
+                { text: 'Escuchar a las partes involucradas', color: 'green' },
+                { text: 'Promover el diálogo interno', color: 'green' }
+            ],
+            tutor: 'Pensá que los conflictos deben abordarse, no negarse.',
+            explanation: 'La escucha y el diálogo permiten mejorar el clima laboral y prevenir mayores conflictos.'
+        },
+        {
+            type: 'text',
+            badge: 'Comunicación interna',
+            title: 'Importancia de la comunicación interna',
+            instruction: 'Analizá por qué la comunicación interna es importante en la gestión de personas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('comunicacion interna') || v.includes('comunicacion en la organizacion')) &&
+                    (v.includes('informacion') || v.includes('mensajes')) &&
+                    (v.includes('ordenar') || v.includes('cohesion') || v.includes('vinculos') || v.includes('claridad'))
+                );
+            },
+            tutor: 'Pensá en claridad y circulación de mensajes dentro de la organización.',
+            explanation: 'La comunicación interna ordena la información, fortalece vínculos y favorece la cohesión organizacional.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Comunicación',
+            title: 'Prácticas de comunicación interna',
+            instruction: 'Identificá las prácticas correctas de comunicación interna.',
+            items: [
+                { text: 'Mensajes claros', correct: true },
+                { text: 'Información contradictoria', correct: false },
+                { text: 'Canales definidos', correct: true },
+                { text: 'Falta de comunicación', correct: false }
+            ],
+            tutor: 'Pensá en orden informativo y claridad.',
+            explanation: 'La claridad y los canales adecuados mejoran la gestión de personas.'
+        },
+        {
+            type: 'text',
+            badge: 'Clima',
+            title: 'Intervención para mejorar el clima',
+            instruction: 'Analizá cómo Recursos Humanos puede intervenir para mejorar el clima laboral en una situación concreta.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('recursos humanos') || v.includes('area de rrhh')) &&
+                    (v.includes('clima laboral') || v.includes('ambiente de trabajo')) &&
+                    (v.includes('intervenir') || v.includes('mejorar') || v.includes('acciones')) &&
+                    (v.includes('dialogo') || v.includes('capacitacion') || v.includes('relaciones laborales') || v.includes('participacion'))
+                );
+            },
+            tutor: 'Pensá en acciones preventivas y de acompañamiento al personal.',
+            explanation: 'Recursos Humanos puede intervenir promoviendo diálogo, capacitación y acciones que fortalezcan las relaciones laborales.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Clima organizacional',
+            title: 'Acciones sobre el clima',
+            instruction: 'Marcá en verde las acciones correctas para mejorar el clima organizacional.',
+            items: [
+                { text: 'Implementar espacios de escucha', color: 'green' },
+                { text: 'Desestimar reclamos del personal', color: 'red' },
+                { text: 'Fomentar el trabajo colaborativo', color: 'green' }
+            ],
+            tutor: 'Pensá que el clima se construye entre todos.',
+            explanation: 'Las acciones preventivas fortalecen el clima y el compromiso del personal.'
+        },
+        {
+            type: 'text',
+            badge: 'Desempeño',
+            title: 'Seguimiento del desempeño',
+            instruction: 'Analizá la importancia del seguimiento del desempeño desde Recursos Humanos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('seguimiento') || v.includes('control') || v.includes('monitoreo')) &&
+                    (v.includes('desempeno') || v.includes('rendimiento')) &&
+                    (v.includes('mejora') || v.includes('acompanar') || v.includes('detectar dificultades'))
+                );
+            },
+            tutor: 'Pensá en mejora continua del personal.',
+            explanation: 'El seguimiento permite detectar dificultades, acompañar al personal y promover mejoras en el desempeño.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Evaluación',
+            title: 'Acciones de seguimiento del desempeño',
+            instruction: 'Seleccioná las acciones vinculadas al seguimiento del desempeño.',
+            items: [
+                { text: 'Evaluaciones periódicas', correct: true },
+                { text: 'Ausencia de feedback', correct: false },
+                { text: 'Devoluciones constructivas', correct: true },
+                { text: 'Desinterés por resultados', correct: false }
+            ],
+            tutor: 'Pensá en evaluación y acompañamiento.',
+            explanation: 'El feedback y la evaluación fortalecen el desarrollo del personal.'
+        },
+        {
+            type: 'text',
+            badge: 'Decisiones',
+            title: 'RR.HH. y toma de decisiones',
+            instruction: 'Analizá el rol de Recursos Humanos en la toma de decisiones organizacionales.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('recursos humanos') &&
+                    (v.includes('decisiones') || v.includes('toma de decisiones')) &&
+                    (v.includes('personas') || v.includes('capital humano')) &&
+                    (v.includes('impacto') || v.includes('informacion clave') || v.includes('mas efectivas'))
+                );
+            },
+            tutor: 'Pensá en el impacto humano de las decisiones organizacionales.',
+            explanation: 'Recursos Humanos aporta información clave sobre las personas para decisiones organizacionales más efectivas.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Decisiones',
+            title: 'Decisiones y personas',
+            instruction: 'Marcá en verde las acciones correctas en la toma de decisiones organizacionales.',
+            items: [
+                { text: 'Tomar decisiones sin considerar a las personas', color: 'red' },
+                { text: 'Evaluar el impacto humano de las decisiones', color: 'green' },
+                { text: 'Alinear decisiones con el bienestar del personal', color: 'green' }
+            ],
+            tutor: 'Pensá que las decisiones también afectan a las personas.',
+            explanation: 'Las decisiones organizacionales deben considerar el impacto en el capital humano.'
+        }
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Procesos',
+            title: 'Acciones de Recursos Humanos',
+            instruction: 'Seleccioná las acciones que corresponden a la gestión de Recursos Humanos.',
+            items: [
+                { text: 'Selección de personal', correct: true },
+                { text: 'Capacitación', correct: true },
+                { text: 'Fabricación de productos', correct: false },
+                { text: 'Evaluación del desempeño', correct: true },
+                { text: 'Diseño de productos', correct: false }
+            ],
+            tutor: 'Pensá en tareas centradas en las personas, no en la producción.',
+            explanation: 'Recursos Humanos interviene en procesos vinculados al ingreso, desarrollo y seguimiento del personal.'
+        },
+        {
+            type: 'text',
+            badge: 'Organización',
+            title: 'Distribución de tareas',
+            instruction: 'Explicá por qué es importante una correcta distribución de tareas en la organización.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('distribucion de tareas') || v.includes('asignacion de tareas')) &&
+                    (v.includes('eficiencia') || v.includes('rendimiento') || v.includes('productividad')) &&
+                    (v.includes('sobrecarga') || v.includes('equilibrio') || v.includes('cumplimiento de objetivos'))
+                );
+            },
+            tutor: 'Pensá en orden, rendimiento y evitar sobrecargas.',
+            explanation: 'Una correcta distribución de tareas mejora la eficiencia, evita sobrecargas y favorece el cumplimiento de objetivos.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Desempeño',
+            title: 'Desempeño y desarrollo',
+            instruction:
+                'Completá las frases sobre desempeño laboral.<br><br>' +
+                '1. La adecuada asignación de ______ mejora el desempeño del personal.<br>' +
+                '2. La ______ continua favorece el desarrollo profesional.<br>' +
+                '3. El seguimiento del desempeño impulsa la ______.',
+            blanks: ['tareas', 'capacitación', 'mejora'],
+            tutor: 'Pensá en asignación de tareas, formación y mejora continua.',
+            explanation: 'La asignación de tareas y la capacitación impactan positivamente en el desempeño laboral y la mejora continua.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Gestión',
+            title: 'Prácticas de gestión',
+            instruction: 'Marcá en verde las prácticas correctas de gestión de personas.',
+            items: [
+                { text: 'Capacitar al personal según las necesidades del puesto', color: 'green' },
+                { text: 'Asignar tareas sin considerar competencias', color: 'red' },
+                { text: 'Realizar seguimiento del desempeño', color: 'green' }
+            ],
+            tutor: 'Pensá en cómo la gestión planificada mejora los resultados.',
+            explanation: 'Las prácticas organizadas fortalecen el rendimiento y el desarrollo del personal.'
+        },
+        {
+            type: 'text',
+            badge: 'Clima',
+            title: 'Mejorar el clima laboral',
+            instruction: 'Explicá cómo Recursos Humanos puede mejorar el clima laboral en la práctica diaria.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('clima laboral') &&
+                    (v.includes('mejorar') || v.includes('fortalecer') || v.includes('favorecer')) &&
+                    (v.includes('comunicacion') || v.includes('participacion') || v.includes('capacitacion') || v.includes('bienestar'))
+                );
+            },
+            tutor: 'Pensá en acciones concretas de bienestar y participación.',
+            explanation: 'Puede mejorar el clima promoviendo comunicación, capacitación y espacios de participación del personal.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Clima',
+            title: 'Acciones positivas para el clima',
+            instruction: 'Seleccioná acciones que favorecen un buen clima laboral.',
+            items: [
+                { text: 'Comunicación interna', correct: true },
+                { text: 'Reconocimiento del desempeño', correct: true },
+                { text: 'Falta de escucha', correct: false },
+                { text: 'Trabajo colaborativo', correct: true },
+                { text: 'Ignorar sugerencias', correct: false }
+            ],
+            tutor: 'Pensá en el bienestar laboral y la motivación.',
+            explanation: 'Estas acciones fortalecen la motivación y el compromiso del personal.'
+        },
+        {
+            type: 'text',
+            badge: 'Evaluación',
+            title: 'Uso de la evaluación del desempeño',
+            instruction: 'Explicá para qué sirve la evaluación del desempeño en Recursos Humanos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('evaluacion del desempeno') &&
+                    (v.includes('identificar fortalezas') || v.includes('fortalezas') || v.includes('debilidades') || v.includes('areas de mejora')) &&
+                    (v.includes('desarrollo') || v.includes('mejora') || v.includes('orientar') || v.includes('seguimiento'))
+                );
+            },
+            tutor: 'Pensá en seguimiento y desarrollo del personal.',
+            explanation: 'La evaluación permite identificar fortalezas y áreas de mejora para orientar el desarrollo del personal.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Evaluación',
+            title: 'Prácticas evaluativas',
+            instruction: 'Marcá en verde las prácticas correctas de evaluación laboral.',
+            items: [
+                { text: 'Realizar evaluaciones periódicas', color: 'green' },
+                { text: 'Evitar devoluciones al personal', color: 'red' },
+                { text: 'Utilizar la evaluación para mejorar procesos', color: 'green' }
+            ],
+            tutor: 'Pensá en la evaluación como herramienta de acompañamiento.',
+            explanation: 'La evaluación es una herramienta de mejora y desarrollo continuo.'
+        },
+        {
+            type: 'text',
+            badge: 'Desarrollo',
+            title: 'Desarrollo organizacional y RR.HH.',
+            instruction: 'Explicá cómo Recursos Humanos contribuye al desarrollo de la organización.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('recursos humanos') &&
+                    (v.includes('desarrollo de la organizacion') || v.includes('desarrollo organizacional')) &&
+                    (v.includes('personas') || v.includes('equipos')) &&
+                    (v.includes('alinear') || v.includes('objetivos') || v.includes('crecimiento'))
+                );
+            },
+            tutor: 'Pensá en crecimiento institucional a partir de las personas.',
+            explanation: 'Contribuye desarrollando a las personas, fortaleciendo equipos y alineando el talento con los objetivos organizacionales.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Práctica RR.HH.',
+            title: 'Práctica adecuada en Recursos Humanos',
+            instruction: 'Seleccioná acciones que reflejan una práctica adecuada de Recursos Humanos.',
+            items: [
+                { text: 'Acompañar al personal', correct: true },
+                { text: 'Desatender conflictos', correct: false },
+                { text: 'Promover capacitación', correct: true },
+                { text: 'Organizar procesos de trabajo', correct: true },
+                { text: 'Ignorar el clima laboral', correct: false }
+            ],
+            tutor: 'Pensá en una gestión responsable de las personas.',
+            explanation: 'La práctica adecuada se basa en acompañar, desarrollar y organizar a las personas.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
